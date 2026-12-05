@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TapeForge — X Layer TapeOut DeWEB Verifier &amp; 24KB Publishing Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect x="1" y="1" width="26" height="26" rx="4" fill="#111315" stroke="#111315"/>
+            <rect x="6" y="6" width="7" height="7" fill="#0B6E4F"/>
+            <rect x="15" y="6" width="7" height="7" fill="#F4F2EC"/>
+            <rect x="6" y="15" width="7" height="7" fill="#F4F2EC"/>
+            <rect x="15" y="15" width="7" height="7" fill="#0B6E4F"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">TapeForge <span class="badge-chip">X LAYER · CHAIN 196</span></div>
+          <div class="brand-sub">TapeOut DeWEB Proof-of-Data Verifier · SPEC §8 Purity Auditor · 24KB Chunk Studio</div>
+        </div>
+      </div>
+
+      <div class="wallet-bar">
+        <span class="self-pure-pill" title="TapeForge public/ contains zero external CDN or font URLs">
+          ● SELF-AUDIT: 100% ON-CHAIN PURE
+        </span>
+        <button id="connectWalletBtn" class="btn btn-secondary" type="button">
+          Connect OKX / EVM Wallet
+        </button>
+      </div>
+    </div>
+
+    <div class="telemetry-strip">
+      <div class="container telemetry-grid">
+        <div class="tele-cell">
+          <span class="tele-label">X LAYER BLOCK</span>
+          <span class="tele-value mono" id="teleBlock">Loading...</span>
+        </div>
+        <div class="tele-cell">
+          <span class="tele-label">PROCESSORS</span>
+          <span class="tele-value mono" id="teleCpus">Loading...</span>
+        </div>
+        <div class="tele-cell">
+          <span class="tele-label">SITEREGISTRY PIN</span>
+          <span class="tele-value mono" id="teleRegistryPin">Checking...</span>
+        </div>
+        <div class="tele-cell">
+          <span class="tele-label">DOMAINBINDING FEE</span>
+          <span class="tele-value mono" id="teleMonthlyFee">Checking...</span>
+        </div>
+        <div class="tele-cell">
+          <span class="tele-label">MULTI-RPC QUORUM</span>
+          <span class="tele-value mono" id="teleQuorum">OKX + dRPC</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="tab-nav" role="tablist" aria-label="TapeForge Workbenches">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="inspector">
+        1. Live DeWEB Inspector &amp; PoD Proof
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="auditor">
+        2. 100% On-Chain Purity &amp; 24KB Chunk Lab
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="publisher">
+        3. SiteRegistry Publish Queue &amp; CLI
+      </button>
+    </nav>
+
+    <!-- TAB 1: LIVE DEWEB INSPECTOR -->
+    <section id="tab-inspector" class="tab-panel active">
+      <div class="card hero-card">
+        <div class="card-header-row">
+          <div>
+            <h1 class="panel-title">Verify Any On-Chain TapeOut Website Byte-for-Byte</h1>
+            <p class="panel-desc">
+              Resolves <code>&lt;#ID&gt;.2.&lt;cpu&gt;.tape</code> on X Layer (<code>area=2</code>) or BNB (<code>area=none</code>), checks ERC-1967 pinned implementations across independent RPC operators, recomputes browser-side <code>SHA-256</code> on every retrieved byte, and scans for SPEC §8 external leaks.
+            </p>
+          </div>
+          <div class="contract-ref mono">
+            <div>Factory: 0x1f09...0761</div>
+            <div>Registry: 0xd6ef...adb6</div>
+          </div>
+        </div>
+
+        <form id="inspectForm" class="inspect-form">
+          <input
+            id="inspectInput"
+            class="text-input mono"
+            type="text"
+            value="1.2.2.tape"
+            placeholder="Enter 1.2.2.tape, 2.2.0.tape, 4246.0.tape, or 0x container address"
+            aria-label="TapeOut site identifier"
+          >
+          <button id="inspectSubmitBtn" class="btn btn-primary" type="submit">
+            Verify On-Chain
+          </button>
+        </form>
+
+        <div class="preset-chips" id="livePresetChips">
+          <button type="button" class="chip-btn active" data-target="1.2.2.tape">1.2.2.tape (Xehemoth · Live)</button>
+          <button type="button" class="chip-btn" data-target="2.2.0.tape">2.2.0.tape (OnlyTest · Live)</button>
+          <button type="button" class="chip-btn" data-target="1.2.0.tape">1.2.0.tape (OnlyTest · Unbound)</button>
+          <button type="button" class="chip-btn" data-target="4246.0.tape">4246.0.tape (BNB · Official Sample)</button>
+        </div>
+      </div>
+
+      <div id="inspectStatus" class="status-banner hidden" role="status"></div>
+
+      <div class="two-col-grid">
+        <div class="card">
+          <div class="section-label">IDENTITY &amp; ERC-6551 RESOLUTION</div>
+          <dl class="spec-list" id="identitySpecList">
+            <div class="spec-row"><dt>Site Name</dt><dd class="mono" id="resName">—</dd></div>
+            <div class="spec-row"><dt>Network</dt><dd class="mono" id="resNetwork">—</dd></div>
+            <div class="spec-row"><dt>Processor NFT</dt><dd class="mono" id="resProcessor">—</dd></div>
+            <div class="spec-row"><dt>ERC-6551 Container</dt><dd class="mono" id="resContainer">—</dd></div>
+            <div class="spec-row"><dt>NFT Holder</dt><dd class="mono" id="resOwner">—</dd></div>
+            <div class="spec-row"><dt>Container Opened</dt><dd class="mono" id="resOpened">—</dd></div>
+            <div class="spec-row"><dt>DomainBinding Live</dt><dd class="mono" id="resLive">—</dd></div>
+            <div class="spec-row"><dt>SPA Fallback Path</dt><dd class="mono" id="resFallback">—</dd></div>
+          </dl>
+        </div>
+
+        <div class="card">
+          <div class="section-label">MULTI-OPERATOR QUORUM &amp; PURITY VERDICT</div>
+          <div id="quorumCards" class="quorum-stack"></div>
+          <div class="purity-box" id="livePurityBox">
+            <div class="purity-headline">Awaiting on-chain inspection...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <div class="section-label">BYTE-FOR-BYTE SHA-256 VERIFICATION TABLE</div>
+            <h2 class="sub-title">On-Chain Files &amp; Chunk Integrity</h2>
+          </div>
+          <button id="togglePreviewBtn" class="btn btn-secondary" type="button">
+            Toggle Sandboxed HTML Preview
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Path</th>
+                <th>Content-Type</th>
+                <th>Size</th>
+                <th>Chunks</th>
+                <th>On-Chain SHA-256</th>
+                <th>Proof Status</th>
+              </tr>
+            </thead>
+            <tbody id="liveFilesTbody">
+              <tr><td colspan="6" class="empty-cell">Querying X Layer RPC...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="sandboxPreviewWrap" class="sandbox-wrap hidden">
+          <div class="sandbox-bar">
+            <span class="mono">OPQ-SANDBOX PREVIEW (`sandbox=""`, zero external scripts)</span>
+            <span class="mono" id="previewFileLabel">index.html</span>
+          </div>
+          <iframe id="sandboxFrame" title="On-Chain HTML Sandboxed Preview" sandbox=""></iframe>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <div class="section-label">LIVE PROCESSOR FACTORY REGISTRY (0x1f09...0761)</div>
+            <h2 class="sub-title">X Layer Circuit Processors</h2>
+          </div>
+          <div class="pager-controls">
+            <button id="cpuPrevBtn" class="btn btn-secondary" type="button">Prev 8</button>
+            <span id="cpuPageLabel" class="mono">0–7</span>
+            <button id="cpuNextBtn" class="btn btn-secondary" type="button">Next 8</button>
+          </div>
+        </div>
+        <div id="processorGrid" class="processor-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PURITY AUDITOR & 24KB CHUNK LAB -->
+    <section id="tab-auditor" class="tab-panel">
+      <div class="card hero-card">
+        <div class="card-header-row">
+          <div>
+            <h1 class="panel-title">SPEC §8 Purity Audit &amp; 24,000-Byte Silicon Chunk Planner</h1>
+            <p class="panel-desc">
+              Drop any static build folder (<code>dist/</code>, <code>public/</code>, <code>build/</code>) before paying X Layer gas. Catches CDN/font leaks, non-NFC macOS filenames, unsafe MIME types, computes SHA-256 hashes, and plans 24,000-byte <code>SiteRegistry</code> chunk splits.
+            </p>
+          </div>
+          <label class="btn btn-primary file-picker-label">
+            Select Local Folder
+            <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
+          </label>
+        </div>
+
+        <div class="preset-chips" id="auditPresetChips">
+          <button type="button" class="chip-btn active" data-audit-preset="clean">Preset: 100% On-Chain Clean</button>
+          <button type="button" class="chip-btn" data-audit-preset="violations">Preset: Web2 Purity Violations</button>
+          <button type="button" class="chip-btn" data-audit-preset="multichunk">Preset: Multi-Chunk SPA (54KB)</button>
+        </div>
+      </div>
+
+      <div class="metric-strip" id="auditMetrics">
+        <div class="metric-card">
+          <div class="metric-label">ON-CHAIN PURITY SCORE</div>
+          <div class="metric-val mono" id="auditScore">—</div>
+          <div class="metric-sub" id="auditBadge">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">BUNDLE PAYLOAD</div>
+          <div class="metric-val mono" id="auditBytes">—</div>
+          <div class="metric-sub" id="auditFilesCount">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">24KB CONTRACT CHUNKS</div>
+          <div class="metric-val mono" id="auditChunks">—</div>
+          <div class="metric-sub">Max 24,000 B / SSTORE2 chunk</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">EST. X LAYER DEPLOY GAS</div>
+          <div class="metric-val mono" id="auditGas">—</div>
+          <div class="metric-sub" id="auditOkb">—</div>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="card">
+          <div class="section-label">SILICON CHUNK ALLOCATION MAP (SVG)</div>
+          <h2 class="sub-title">Per-File 24,000-Byte SSTORE2 Block Budget</h2>
+          <div id="chunkSvgContainer" class="svg-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-label">SPEC §8 VIOLATION &amp; RUNTIME DIAGNOSTICS</div>
+          <h2 class="sub-title">External Reference Scan</h2>
+          <div id="auditIssuesList" class="issues-stack"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <div class="section-label">COMPUTED FILE MANIFEST &amp; SHA-256 HASHES</div>
+            <h2 class="sub-title">Ready for SiteRegistry.putFile()</h2>
+          </div>
+          <button id="sendToPublishBtn" class="btn btn-primary" type="button">
+            Generate Publish Calldata Queue →
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Normalized Path</th>
+                <th>MIME Type</th>
+                <th>Bytes</th>
+                <th>Chunk Plan</th>
+                <th>SHA-256 Digest</th>
+                <th>Est. Gas</th>
+              </tr>
+            </thead>
+            <tbody id="auditFilesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SITEREGISTRY PUBLISH STUDIO & CLI -->
+    <section id="tab-publisher" class="tab-panel">
+      <div class="card hero-card">
+        <div class="card-header-row">
+          <div>
+            <h1 class="panel-title">SiteRegistry Calldata Queue &amp; Zero-Dep CLI</h1>
+            <p class="panel-desc">
+              Generates exact ABI-encoded transactions for <code>SiteRegistry</code> (<code>0xd6ef...adb6</code>) and optional <code>DomainBinding.bind()</code> (<code>0x6880...6f9</code>) on X Layer Mainnet. Sign sequentially with OKX Wallet / MetaMask or export deterministic JSON for the CLI.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div>
+            <label class="field-label" for="pubContainer">ERC-6551 Container Address</label>
+            <input id="pubContainer" class="text-input mono" type="text" value="0xfe3218367d05c32654cf9b60c82c39c2bef448f2">
+          </div>
+          <div>
+            <label class="field-label" for="pubFallback">SPA Fallback Path (optional)</label>
+            <input id="pubFallback" class="text-input mono" type="text" value="index.html" placeholder="index.html">
+          </div>
+          <div>
+            <label class="field-label" for="pubActivateName">Activation Name &amp; Months (optional)</label>
+            <div class="inline-pair">
+              <input id="pubActivateName" class="text-input mono" type="text" placeholder="e.g. 1.2.2.tape">
+              <input id="pubActivateMonths" class="text-input mono short-num" type="number" min="0" max="120" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="rebuildQueueBtn" class="btn btn-primary" type="button">Rebuild Calldata Queue</button>
+          <button id="downloadPlanBtn" class="btn btn-secondary" type="button">Download tapeforge-plan.json</button>
+          <button id="copyCliBtn" class="btn btn-secondary" type="button">Copy CLI Plan Command</button>
+          <span id="pubFeedback" class="mono muted-note"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">ORDERED EVM TRANSACTION QUEUE (X LAYER CHAIN 196)</div>
+        <h2 class="sub-title">Sign Individually via Connected Wallet or Export JSON</h2>
+        <div id="txQueueList" class="tx-queue"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">ZERO-DEPENDENCY CLI WORKFLOW (NODE.JS &gt;= 20)</div>
+        <pre class="cli-block mono"># 1. Verify any live X Layer DeWEB site + byte-for-byte SHA-256
+node bin/tapeforge.mjs inspect 1.2.2.tape
+
+# 2. Audit any static build folder against SPEC §8 purity (CI gate)
+node bin/tapeforge.mjs audit ./public
+
+# 3. Export deterministic SiteRegistry calldata plan
+node bin/tapeforge.mjs plan ./public --container 0xfe3218367d05c32654cf9b60c82c39c2bef448f2 --fallback index.html --out tapeforge-plan.json</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div>
+      <strong>TapeForge</strong> · Built for X Layer TapeOut Accelerate Hackathon · Chain ID <code>196</code>
+    </div>
+    <div class="mono">
+      Zero external dependencies · 100% On-Chain SPEC §8 Pure Static Bundle
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "xlayer-tapeforge",
+  "version": "1.0.0",
+  "description": "Zero-dependency X Layer TapeOut DeWEB verifier, 100%-on-chain purity auditor, and 24KB chunk publishing studio.",
+  "type": "module",
+  "bin": {
+    "tapeforge": "./bin/tapeforge.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "audit:self": "node bin/tapeforge.mjs audit ./public",
+    "smoke": "node scripts/live-smoke.mjs",
+    "screenshots": "node scripts/capture-screenshots.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
