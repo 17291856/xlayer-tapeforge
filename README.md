@@ -2,7 +2,7 @@
 
 > **Built for the X Layer TapeOut Accelerate Hackathon** (`web3.okx.com`) · Chain ID `196` (`X Layer Mainnet`) · Zero external dependencies · Self-audited `100/100` TapeKit SPEC §8 100%-On-Chain Pure static bundle (`8 files`, `92,390 bytes`, `8 chunks`, `~0.002058 OKB`).
 >
-> **Live Demo**: <https://17291856.github.io/xlayer-tapeforge/> · **GitHub Repo**: <https://github.com/17291856/xlayer-tapeforge>
+> **Live Demo**: <https://17291856.github.io/xlayer-tapeforge/> · **GitHub Repo**: <https://github.com/17291856/xlayer-tapeforge> · **Demo Video**: <https://youtu.be/oQ77B4S_tpc>
 
 ![TapeForge Live X Layer DeWEB Inspector](docs/screenshots/01-live-xlayer-inspector.png)
 

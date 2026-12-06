@@ -38,4 +38,4 @@ Crucially, TapeForge's own web bundle (`public/`) contains **zero external URLs*
 ## Links
 - Live Demo URL: https://17291856.github.io/xlayer-tapeforge/
 - GitHub Repository: https://github.com/17291856/xlayer-tapeforge
-- Demo Video (Unlisted YouTube / Loom): `<insert URL>`
+- Demo Video (Unlisted YouTube): https://youtu.be/oQ77B4S_tpc
